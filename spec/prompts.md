@@ -1,0 +1,1 @@
+-- Não há prompts de IA necessários para o Marco 0, pois esta fase envolve apenas a configuração técnica do ambiente de desenvolvimento.

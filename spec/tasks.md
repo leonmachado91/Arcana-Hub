@@ -1,0 +1,8 @@
+- [x] Solicitar credenciais (Project ID, URL, Anon Key) e confirmar login do usuário <!-- id: 0 -->
+- [x] Criar arquivo `.env.local` com as credenciais <!-- id: 1 -->
+- [x] Instalar dependências (`@supabase/supabase-js`, `@supabase/ssr`) <!-- id: 2 -->
+- [x] Vincular projeto Supabase (`npx supabase link --project-ref <ID>`) <!-- id: 3 -->
+- [x] Criar migração inicial com o schema do banco (`supabase/migrations/...`) <!-- id: 4 -->
+- [x] Aplicar migrações no remoto (`npx supabase db push`) <!-- id: 5 -->
+- [x] Gerar tipos TypeScript (`npx supabase gen types typescript --linked > lib/database.types.ts`) <!-- id: 6 -->
+- [x] Criar clientes Supabase (`client.ts`, `server.ts`, `middleware.ts`) <!-- id: 7 -->
