@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Camera } from "lucide-react"
-import type { Screen } from "@/app/page"
+import type { Screen } from "@/lib/types"
 
 interface ProfileSetupProps {
   onNavigate: (screen: Screen, data?: any) => void
@@ -25,25 +25,26 @@ export function ProfileSetup({ onNavigate }: ProfileSetupProps) {
     <div className="min-h-screen flex items-center justify-center px-6">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <h2 className="font-serif text-4xl font-bold text-[#FDF6E3] mb-3">Bem-vindo</h2>
-          <p className="text-[#C4B5A0]">Como deseja ser chamado nesta jornada?</p>
+          <h2 className="font-serif text-4xl font-bold text-arcana-text-primary mb-3">Bem-vindo</h2>
+          <p className="text-arcana-text-secondary">Como deseja ser chamado nesta jornada?</p>
         </div>
 
-        <div className="bg-[#1A1A1A] border border-[#333333] rounded-lg p-6 space-y-6">
+        <div className="bg-arcana-bg-secondary border border-arcana-border rounded-lg p-6 space-y-6">
           {/* Avatar upload */}
           <div className="flex flex-col items-center gap-4">
             <div className="relative">
-              <div className="w-24 h-24 rounded-full bg-[#252525] border-2 border-[#FFA500] flex items-center justify-center overflow-hidden">
+              <div className="w-24 h-24 rounded-full bg-arcana-bg-tertiary border-2 border-arcana-accent flex items-center justify-center overflow-hidden">
                 {avatarPreview ? (
                   <img src={avatarPreview || "/placeholder.svg"} alt="Avatar" className="w-full h-full object-cover" />
                 ) : (
-                  <Camera className="w-8 h-8 text-[#666666]" />
+                  <Camera className="w-8 h-8 text-arcana-text-muted" />
                 )}
               </div>
               <input
                 type="file"
                 accept="image/*"
                 className="hidden"
+                aria-label="Upload de avatar"
                 id="avatar-upload"
                 onChange={(e) => {
                   const file = e.target.files?.[0]
@@ -59,7 +60,7 @@ export function ProfileSetup({ onNavigate }: ProfileSetupProps) {
               variant="outline"
               size="sm"
               onClick={() => document.getElementById("avatar-upload")?.click()}
-              className="bg-transparent border-[#333333] text-[#FFA500] hover:bg-[#252525]"
+              className="bg-transparent border-arcana-border text-arcana-accent hover:bg-arcana-bg-tertiary"
             >
               Escolher Foto de Perfil
             </Button>
@@ -67,7 +68,7 @@ export function ProfileSetup({ onNavigate }: ProfileSetupProps) {
 
           {/* Username input */}
           <div className="space-y-2">
-            <Label htmlFor="username" className="text-[#C4B5A0]">
+            <Label htmlFor="username" className="text-arcana-text-secondary">
               Nome do Jogador
             </Label>
             <Input
@@ -75,14 +76,14 @@ export function ProfileSetup({ onNavigate }: ProfileSetupProps) {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="Digite seu nome..."
-              className="bg-[#252525] border-[#333333] text-[#FDF6E3] placeholder:text-[#666666]"
+              className="bg-arcana-bg-tertiary border-arcana-border text-arcana-text-primary placeholder:text-arcana-text-muted"
             />
           </div>
 
           <Button
             onClick={handleSubmit}
             disabled={!username.trim()}
-            className="w-full bg-gradient-to-r from-[#FFA500] to-[#E69500] hover:from-[#E69500] hover:to-[#CC8400] text-black font-semibold"
+            className="w-full bg-gradient-arcana hover:bg-gradient-arcana-hover text-black font-semibold"
           >
             Jogar
           </Button>

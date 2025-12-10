@@ -47,23 +47,23 @@ export function TestModal({ open, onClose, isNarrator = false }: TestModalProps)
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="bg-[#1A1A1A] border-[#FFA500] text-[#FDF6E3] max-w-[95vw] sm:max-w-md w-full max-h-[90vh] overflow-y-auto">
+      <DialogContent className="bg-arcana-bg-secondary border-arcana-accent text-arcana-text-primary max-w-[95vw] sm:max-w-md w-full max-h-[90vh] overflow-y-auto">
         {step === "setup" && (
           <>
             <DialogHeader>
-              <DialogTitle className="font-serif text-xl sm:text-2xl text-[#FDF6E3]">
+              <DialogTitle className="font-serif text-xl sm:text-2xl text-arcana-text-primary">
                 Propor Teste de Dificuldade
               </DialogTitle>
             </DialogHeader>
 
             <div className="space-y-4 py-4">
               <div className="space-y-2">
-                <Label className="text-[#C4B5A0] text-sm sm:text-base">Jogador Alvo</Label>
+                <Label className="text-arcana-text-secondary text-sm sm:text-base">Jogador Alvo</Label>
                 <Select defaultValue="player1">
-                  <SelectTrigger className="bg-[#252525] border-[#333333] text-[#FDF6E3] h-12">
+                  <SelectTrigger className="bg-arcana-bg-tertiary border-arcana-border text-arcana-text-primary h-12">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-[#252525] border-[#333333]">
+                  <SelectContent className="bg-arcana-bg-tertiary border-arcana-border">
                     <SelectItem value="player1" className="h-12">
                       Marcus - Dr. Ashford
                     </SelectItem>
@@ -78,12 +78,12 @@ export function TestModal({ open, onClose, isNarrator = false }: TestModalProps)
               </div>
 
               <div className="space-y-2">
-                <Label className="text-[#C4B5A0] text-sm sm:text-base">Elemento</Label>
+                <Label className="text-arcana-text-secondary text-sm sm:text-base">Elemento</Label>
                 <Select value={element} onValueChange={setElement}>
-                  <SelectTrigger className="bg-[#252525] border-[#333333] text-[#FDF6E3] h-12">
+                  <SelectTrigger className="bg-arcana-bg-tertiary border-arcana-border text-arcana-text-primary h-12">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-[#252525] border-[#333333]">
+                  <SelectContent className="bg-arcana-bg-tertiary border-arcana-border">
                     <SelectItem value="fire" className="h-12">
                       <div className="flex items-center gap-2">
                         <Flame className="h-5 w-5 text-orange-500" />
@@ -113,33 +113,32 @@ export function TestModal({ open, onClose, isNarrator = false }: TestModalProps)
               </div>
 
               <div className="space-y-2">
-                <Label className="text-[#C4B5A0] text-sm sm:text-base">Dificuldade</Label>
+                <Label className="text-arcana-text-secondary text-sm sm:text-base">Dificuldade</Label>
                 <Input
                   type="number"
                   value={difficulty}
                   onChange={(e) => setDifficulty(e.target.value)}
-                  className="bg-[#252525] border-[#333333] text-[#FDF6E3] h-12 text-base"
+                  className="bg-arcana-bg-tertiary border-arcana-border text-arcana-text-primary h-12 text-base"
                 />
               </div>
 
               {isNarrator && (
                 <div className="space-y-2">
-                  <Label className="text-[#C4B5A0] text-sm sm:text-base">Modificador (Narrador)</Label>
+                  <Label className="text-arcana-text-secondary text-sm sm:text-base">Modificador (Narrador)</Label>
                   <div className="flex items-center gap-3">
                     <Button
                       type="button"
                       size="icon"
                       variant="outline"
                       onClick={() => setModifier(Math.max(modifier - 1, -5))}
-                      className="bg-[#252525] border-[#333333] text-[#FFA500] hover:bg-[#333333] h-12 w-12"
+                      className="bg-arcana-bg-tertiary border-arcana-border text-arcana-accent hover:bg-arcana-border h-12 w-12"
                     >
                       <Minus className="h-5 w-5" />
                     </Button>
                     <div className="flex-1 text-center">
                       <span
-                        className={`text-3xl sm:text-4xl font-bold ${
-                          modifier > 0 ? "text-green-500" : modifier < 0 ? "text-red-500" : "text-[#FDF6E3]"
-                        }`}
+                        className={`text-3xl sm:text-4xl font-bold ${modifier > 0 ? "text-green-500" : modifier < 0 ? "text-red-500" : "text-arcana-text-primary"
+                          }`}
                       >
                         {modifier > 0 ? "+" : ""}
                         {modifier}
@@ -150,18 +149,18 @@ export function TestModal({ open, onClose, isNarrator = false }: TestModalProps)
                       size="icon"
                       variant="outline"
                       onClick={() => setModifier(Math.min(modifier + 1, 5))}
-                      className="bg-[#252525] border-[#333333] text-[#FFA500] hover:bg-[#333333] h-12 w-12"
+                      className="bg-arcana-bg-tertiary border-arcana-border text-arcana-accent hover:bg-arcana-border h-12 w-12"
                     >
                       <Plus className="h-5 w-5" />
                     </Button>
                   </div>
-                  <p className="text-xs text-[#C4B5A0] text-center">Ajuste baseado nas circunstâncias (-5 a +5)</p>
+                  <p className="text-xs text-arcana-text-secondary text-center">Ajuste baseado nas circunstâncias (-5 a +5)</p>
                 </div>
               )}
 
               <Button
                 onClick={handleRoll}
-                className="w-full bg-gradient-to-r from-[#FFA500] to-[#E69500] text-black font-semibold h-12 sm:h-auto text-base"
+                className="w-full bg-gradient-arcana hover:bg-gradient-arcana-hover text-black font-semibold h-12 sm:h-auto text-base"
               >
                 Propor Teste
               </Button>
@@ -175,14 +174,14 @@ export function TestModal({ open, onClose, isNarrator = false }: TestModalProps)
               <DiceAnimation isRolling={true} />
               <DiceAnimation isRolling={true} />
             </div>
-            <p className="text-[#FDF6E3] text-base sm:text-lg">Rolando dados...</p>
+            <p className="text-arcana-text-primary text-base sm:text-lg">Rolando dados...</p>
           </div>
         )}
 
         {step === "result" && (
           <>
             <DialogHeader>
-              <DialogTitle className="font-serif text-xl sm:text-2xl text-[#FDF6E3] text-center">
+              <DialogTitle className="font-serif text-xl sm:text-2xl text-arcana-text-primary text-center">
                 Resultado do Teste
               </DialogTitle>
             </DialogHeader>
@@ -194,28 +193,27 @@ export function TestModal({ open, onClose, isNarrator = false }: TestModalProps)
               </div>
 
               <div className="flex items-center justify-center gap-3 sm:gap-4">
-                <ElementIcon className="h-6 w-6 sm:h-8 sm:w-8 text-[#FFA500]" />
+                <ElementIcon className="h-6 w-6 sm:h-8 sm:w-8 text-arcana-accent" />
                 <div className="flex items-center gap-2">
-                  <div className="text-4xl sm:text-5xl font-bold text-[#FDF6E3]">{result}</div>
+                  <div className="text-4xl sm:text-5xl font-bold text-arcana-text-primary">{result}</div>
                   {modifier !== 0 && (
                     <>
-                      <span className="text-xl sm:text-2xl text-[#C4B5A0]">
+                      <span className="text-xl sm:text-2xl text-arcana-text-secondary">
                         {modifier > 0 ? "+" : ""}
                         {modifier}
                       </span>
-                      <span className="text-xl sm:text-2xl text-[#C4B5A0]">=</span>
-                      <div className="text-4xl sm:text-5xl font-bold text-[#FFA500]">{finalResult}</div>
+                      <span className="text-xl sm:text-2xl text-arcana-text-secondary">=</span>
+                      <div className="text-4xl sm:text-5xl font-bold text-arcana-accent">{finalResult}</div>
                     </>
                   )}
                 </div>
               </div>
 
               <div className="space-y-2">
-                <p className="text-[#C4B5A0] text-sm sm:text-base">Dificuldade: {difficulty}</p>
+                <p className="text-arcana-text-secondary text-sm sm:text-base">Dificuldade: {difficulty}</p>
                 <p
-                  className={`text-xl sm:text-2xl font-semibold ${
-                    finalResult >= Number.parseInt(difficulty) ? "text-green-500" : "text-red-500"
-                  }`}
+                  className={`text-xl sm:text-2xl font-semibold ${finalResult >= Number.parseInt(difficulty) ? "text-green-500" : "text-red-500"
+                    }`}
                 >
                   {finalResult >= Number.parseInt(difficulty) ? "SUCESSO!" : "FALHA!"}
                 </p>
@@ -227,7 +225,7 @@ export function TestModal({ open, onClose, isNarrator = false }: TestModalProps)
                   setModifier(0)
                   onClose()
                 }}
-                className="w-full bg-[#252525] border border-[#333333] text-[#FDF6E3] h-12"
+                className="w-full bg-arcana-bg-tertiary border border-arcana-border text-arcana-text-primary h-12"
                 variant="outline"
               >
                 Fechar

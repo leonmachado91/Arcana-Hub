@@ -76,54 +76,54 @@ export function ProgressModal({ open, onClose, onProgressAdded }: ProgressModalP
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="bg-[#1A1A1A] border-[#FFA500] text-[#FDF6E3] max-w-md">
+      <DialogContent className="bg-arcana-bg-secondary border-arcana-accent text-arcana-text-primary max-w-md">
         {step === "select-difficulty" && (
           <>
             <DialogHeader>
-              <DialogTitle className="font-serif text-2xl text-[#FDF6E3] flex items-center gap-2">
-                <TrendingUp className="h-6 w-6 text-[#FFA500]" />
+              <DialogTitle className="font-serif text-2xl text-arcana-text-primary flex items-center gap-2">
+                <TrendingUp className="h-6 w-6 text-arcana-accent" />
                 Adicionar Progresso
               </DialogTitle>
             </DialogHeader>
 
             <div className="space-y-4 py-4">
-              <p className="text-[#C4B5A0] text-sm">
+              <p className="text-arcana-text-secondary text-sm">
                 Selecione o nível de dificuldade da tarefa completada para determinar quanto progresso será ganho:
               </p>
 
               <div className="space-y-3">
                 <Button
                   onClick={() => handleSelectDifficulty("problematic")}
-                  className="w-full h-auto py-4 bg-[#252525] border border-yellow-500/30 hover:border-yellow-500 text-[#FDF6E3] flex items-center justify-between"
+                  className="w-full h-auto py-4 bg-arcana-bg-tertiary border border-yellow-500/30 hover:border-yellow-500 text-arcana-text-primary flex items-center justify-between"
                   variant="outline"
                 >
                   <div className="text-left">
                     <p className="font-semibold text-yellow-500">Problemático</p>
-                    <p className="text-xs text-[#C4B5A0]">Desafio menor</p>
+                    <p className="text-xs text-arcana-text-secondary">Desafio menor</p>
                   </div>
                   <Badge className="bg-yellow-500 text-black">+1 traço</Badge>
                 </Button>
 
                 <Button
                   onClick={() => handleSelectDifficulty("dangerous")}
-                  className="w-full h-auto py-4 bg-[#252525] border border-orange-500/30 hover:border-orange-500 text-[#FDF6E3] flex items-center justify-between"
+                  className="w-full h-auto py-4 bg-arcana-bg-tertiary border border-orange-500/30 hover:border-orange-500 text-arcana-text-primary flex items-center justify-between"
                   variant="outline"
                 >
                   <div className="text-left">
                     <p className="font-semibold text-orange-500">Perigoso</p>
-                    <p className="text-xs text-[#C4B5A0]">Desafio moderado</p>
+                    <p className="text-xs text-arcana-text-secondary">Desafio moderado</p>
                   </div>
                   <Badge className="bg-orange-500 text-black">+2 traços</Badge>
                 </Button>
 
                 <Button
                   onClick={() => handleSelectDifficulty("formidable")}
-                  className="w-full h-auto py-4 bg-[#252525] border border-red-500/30 hover:border-red-500 text-[#FDF6E3] flex items-center justify-between"
+                  className="w-full h-auto py-4 bg-arcana-bg-tertiary border border-red-500/30 hover:border-red-500 text-arcana-text-primary flex items-center justify-between"
                   variant="outline"
                 >
                   <div className="text-left">
                     <p className="font-semibold text-red-500">Formidável</p>
-                    <p className="text-xs text-[#C4B5A0]">Desafio épico</p>
+                    <p className="text-xs text-arcana-text-secondary">Desafio épico</p>
                   </div>
                   <Badge className="bg-red-500 text-black">+4 traços</Badge>
                 </Button>
@@ -135,26 +135,26 @@ export function ProgressModal({ open, onClose, onProgressAdded }: ProgressModalP
         {step === "select-player" && (
           <>
             <DialogHeader>
-              <DialogTitle className="font-serif text-2xl text-[#FDF6E3]">
+              <DialogTitle className="font-serif text-2xl text-arcana-text-primary">
                 Progresso: {difficultyConfig[difficulty].label}
               </DialogTitle>
             </DialogHeader>
 
             <div className="space-y-4 py-4">
-              <div className="bg-[#252525] p-4 rounded-lg border border-[#333333]">
-                <p className="text-[#C4B5A0] text-sm mb-2">Progresso a adicionar:</p>
+              <div className="bg-arcana-bg-tertiary p-4 rounded-lg border border-arcana-border">
+                <p className="text-arcana-text-secondary text-sm mb-2">Progresso a adicionar:</p>
                 <p className={`text-3xl font-bold ${difficultyConfig[difficulty].color}`}>
                   +{progressAmount} traço{progressAmount > 1 ? "s" : ""}
                 </p>
               </div>
 
               <div className="space-y-2">
-                <Label className="text-[#C4B5A0]">Selecione o jogador:</Label>
+                <Label className="text-arcana-text-secondary">Selecione o jogador:</Label>
                 <Select value={selectedPlayer} onValueChange={handleSelectPlayer}>
-                  <SelectTrigger className="bg-[#252525] border-[#333333] text-[#FDF6E3]">
+                  <SelectTrigger className="bg-arcana-bg-tertiary border-arcana-border text-arcana-text-primary">
                     <SelectValue placeholder="Escolher jogador..." />
                   </SelectTrigger>
-                  <SelectContent className="bg-[#252525] border-[#333333]">
+                  <SelectContent className="bg-arcana-bg-tertiary border-arcana-border">
                     <SelectItem value="player1">Marcus - Dr. Ashford</SelectItem>
                     <SelectItem value="player2">Luna - Irmã Catherine</SelectItem>
                     <SelectItem value="player3">Helena - Madame Ravencroft</SelectItem>
@@ -169,82 +169,82 @@ export function ProgressModal({ open, onClose, onProgressAdded }: ProgressModalP
         {step === "distribute-points" && showLevelUp && (
           <>
             <DialogHeader>
-              <DialogTitle className="font-serif text-2xl text-[#FDF6E3] flex items-center gap-2">
-                <Award className="h-6 w-6 text-[#FFA500]" />
+              <DialogTitle className="font-serif text-2xl text-arcana-text-primary flex items-center gap-2">
+                <Award className="h-6 w-6 text-arcana-accent" />
                 Subiu de Nível!
               </DialogTitle>
             </DialogHeader>
 
             <div className="space-y-4 py-4">
-              <div className="text-center p-4 bg-gradient-to-br from-[#FFA500]/20 to-transparent border border-[#FFA500] rounded-lg">
-                <p className="text-[#FFA500] font-semibold mb-1">Parabéns!</p>
-                <p className="text-[#FDF6E3] text-sm">Você alcançou um marco de progresso</p>
+              <div className="text-center p-4 bg-linear-to-br from-arcana-accent/20 to-transparent border border-arcana-accent rounded-lg">
+                <p className="text-arcana-accent font-semibold mb-1">Parabéns!</p>
+                <p className="text-arcana-text-primary text-sm">Você alcançou um marco de progresso</p>
               </div>
 
               <div className="space-y-2">
-                <Label className="text-[#C4B5A0]">Distribua 2 pontos entre os elementos:</Label>
+                <Label className="text-arcana-text-secondary">Distribua 2 pontos entre os elementos:</Label>
 
                 <div className="grid grid-cols-2 gap-2">
                   <Button
                     onClick={() => handleDistributePoint("fire")}
                     disabled={totalDistributed >= 2}
-                    className="h-auto py-3 bg-[#252525] border border-orange-500/30 hover:border-orange-500 text-[#FDF6E3]"
+                    className="h-auto py-3 bg-arcana-bg-tertiary border border-orange-500/30 hover:border-orange-500 text-arcana-text-primary"
                     variant="outline"
                   >
                     <Flame className="h-5 w-5 text-orange-500 mr-2" />
                     <div className="text-left flex-1">
                       <p className="text-sm">Fogo</p>
-                      <p className="text-xs text-[#C4B5A0]">+{elementPoints.fire}</p>
+                      <p className="text-xs text-arcana-text-secondary">+{elementPoints.fire}</p>
                     </div>
                   </Button>
 
                   <Button
                     onClick={() => handleDistributePoint("water")}
                     disabled={totalDistributed >= 2}
-                    className="h-auto py-3 bg-[#252525] border border-blue-500/30 hover:border-blue-500 text-[#FDF6E3]"
+                    className="h-auto py-3 bg-arcana-bg-tertiary border border-blue-500/30 hover:border-blue-500 text-arcana-text-primary"
                     variant="outline"
                   >
                     <Droplet className="h-5 w-5 text-blue-500 mr-2" />
                     <div className="text-left flex-1">
                       <p className="text-sm">Água</p>
-                      <p className="text-xs text-[#C4B5A0]">+{elementPoints.water}</p>
+                      <p className="text-xs text-arcana-text-secondary">+{elementPoints.water}</p>
                     </div>
                   </Button>
 
                   <Button
                     onClick={() => handleDistributePoint("air")}
                     disabled={totalDistributed >= 2}
-                    className="h-auto py-3 bg-[#252525] border border-gray-400/30 hover:border-gray-400 text-[#FDF6E3]"
+                    className="h-auto py-3 bg-arcana-bg-tertiary border border-gray-400/30 hover:border-gray-400 text-arcana-text-primary"
                     variant="outline"
                   >
                     <Wind className="h-5 w-5 text-gray-400 mr-2" />
                     <div className="text-left flex-1">
                       <p className="text-sm">Ar</p>
-                      <p className="text-xs text-[#C4B5A0]">+{elementPoints.air}</p>
+                      <p className="text-xs text-arcana-text-secondary">+{elementPoints.air}</p>
                     </div>
                   </Button>
 
                   <Button
                     onClick={() => handleDistributePoint("earth")}
                     disabled={totalDistributed >= 2}
-                    className="h-auto py-3 bg-[#252525] border border-green-600/30 hover:border-green-600 text-[#FDF6E3]"
+                    className="h-auto py-3 bg-arcana-bg-tertiary border border-green-600/30 hover:border-green-600 text-arcana-text-primary"
                     variant="outline"
                   >
                     <Mountain className="h-5 w-5 text-green-600 mr-2" />
                     <div className="text-left flex-1">
                       <p className="text-sm">Terra</p>
-                      <p className="text-xs text-[#C4B5A0]">+{elementPoints.earth}</p>
+                      <p className="text-xs text-arcana-text-secondary">+{elementPoints.earth}</p>
                     </div>
                   </Button>
                 </div>
 
-                <p className="text-center text-sm text-[#C4B5A0] mt-2">Pontos restantes: {2 - totalDistributed}</p>
+                <p className="text-center text-sm text-arcana-text-secondary mt-2">Pontos restantes: {2 - totalDistributed}</p>
               </div>
 
               <Button
                 onClick={handleConfirmDistribution}
                 disabled={totalDistributed < 2}
-                className="w-full bg-gradient-to-r from-[#FFA500] to-[#E69500] text-black font-semibold"
+                className="w-full bg-gradient-arcana hover:bg-gradient-arcana-hover text-black font-semibold"
               >
                 Confirmar Distribuição
               </Button>
@@ -255,23 +255,23 @@ export function ProgressModal({ open, onClose, onProgressAdded }: ProgressModalP
         {step === "complete" && (
           <>
             <DialogHeader>
-              <DialogTitle className="font-serif text-2xl text-[#FDF6E3] text-center">
+              <DialogTitle className="font-serif text-2xl text-arcana-text-primary text-center">
                 Progresso Adicionado!
               </DialogTitle>
             </DialogHeader>
 
             <div className="py-6 text-center space-y-4">
-              <div className="bg-gradient-to-br from-[#FFA500]/20 to-transparent border border-[#FFA500] rounded-lg p-6">
-                <TrendingUp className="h-12 w-12 text-[#FFA500] mx-auto mb-3" />
+              <div className="bg-linear-to-br from-arcana-accent/20 to-transparent border border-arcana-accent rounded-lg p-6">
+                <TrendingUp className="h-12 w-12 text-arcana-accent mx-auto mb-3" />
                 <p className={`text-4xl font-bold mb-2 ${difficultyConfig[difficulty].color}`}>+{progressAmount}</p>
-                <p className="text-[#C4B5A0] text-sm">{selectedPlayer} ganhou progresso</p>
+                <p className="text-arcana-text-secondary text-sm">{selectedPlayer} ganhou progresso</p>
               </div>
 
               {showLevelUp && (
-                <div className="bg-[#252525] p-4 rounded-lg">
-                  <Award className="h-8 w-8 text-[#FFA500] mx-auto mb-2" />
-                  <p className="text-[#FFA500] font-semibold">Marco alcançado!</p>
-                  <p className="text-[#C4B5A0] text-sm">Pontos de elemento distribuídos</p>
+                <div className="bg-arcana-bg-tertiary p-4 rounded-lg">
+                  <Award className="h-8 w-8 text-arcana-accent mx-auto mb-2" />
+                  <p className="text-arcana-accent font-semibold">Marco alcançado!</p>
+                  <p className="text-arcana-text-secondary text-sm">Pontos de elemento distribuídos</p>
                 </div>
               )}
 
@@ -283,7 +283,7 @@ export function ProgressModal({ open, onClose, onProgressAdded }: ProgressModalP
                   setShowLevelUp(false)
                   onClose()
                 }}
-                className="w-full bg-[#252525] border border-[#333333] text-[#FDF6E3]"
+                className="w-full bg-arcana-bg-tertiary border border-arcana-border text-arcana-text-primary"
                 variant="outline"
               >
                 Fechar

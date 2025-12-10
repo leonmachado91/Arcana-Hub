@@ -13,18 +13,15 @@ export function DiceAnimation({ isRolling, finalValue, className = "" }: DiceAni
   const [rotation, setRotation] = useState(0)
 
   useEffect(() => {
-    if (isRolling) {
-      const interval = setInterval(() => {
-        setCurrentValue(Math.floor(Math.random() * 6) + 1)
-        setRotation((prev) => prev + 120)
-      }, 100)
+    if (!isRolling) return
 
-      return () => clearInterval(interval)
-    } else if (finalValue) {
-      setCurrentValue(finalValue)
-      setRotation(0)
-    }
-  }, [isRolling, finalValue])
+    const interval = setInterval(() => {
+      setCurrentValue(Math.floor(Math.random() * 6) + 1)
+      setRotation((prev) => prev + 120)
+    }, 100)
+
+    return () => clearInterval(interval)
+  }, [isRolling])
 
   const displayValue = finalValue && !isRolling ? finalValue : currentValue
 

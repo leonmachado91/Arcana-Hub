@@ -50,10 +50,10 @@ export function NPCModal({ open, onClose }: NPCModalProps) {
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="bg-[#1A1A1A] border-[#FFA500] text-[#FDF6E3] max-w-2xl">
+      <DialogContent className="bg-arcana-bg-secondary border-arcana-accent text-arcana-text-primary max-w-2xl">
         <DialogHeader>
-          <DialogTitle className="font-serif text-2xl text-[#FDF6E3] flex items-center gap-2">
-            <Users className="h-6 w-6 text-[#FFA500]" />
+          <DialogTitle className="font-serif text-2xl text-arcana-text-primary flex items-center gap-2">
+            <Users className="h-6 w-6 text-arcana-accent" />
             Gerenciar NPCs
           </DialogTitle>
         </DialogHeader>
@@ -64,15 +64,14 @@ export function NPCModal({ open, onClose }: NPCModalProps) {
               {npcs.map((npc) => (
                 <Card
                   key={npc.id}
-                  className={`bg-[#252525] p-4 border cursor-pointer transition-colors ${
-                    selectedNPC === npc.id ? "border-[#FFA500]" : "border-[#333333] hover:border-[#666666]"
-                  }`}
+                  className={`bg-arcana-bg-tertiary p-4 border cursor-pointer transition-colors ${selectedNPC === npc.id ? "border-arcana-accent" : "border-arcana-border hover:border-arcana-text-muted"
+                    }`}
                   onClick={() => setSelectedNPC(npc.id)}
                 >
                   <div className="flex items-start justify-between mb-2">
                     <div>
-                      <h3 className="font-semibold text-[#FDF6E3] text-lg">{npc.name}</h3>
-                      <p className="text-[#C4B5A0] text-sm">{npc.description}</p>
+                      <h3 className="font-semibold text-arcana-text-primary text-lg">{npc.name}</h3>
+                      <p className="text-arcana-text-secondary text-sm">{npc.description}</p>
                     </div>
                     {npc.states.length > 0 && (
                       <Badge variant="outline" className="border-yellow-500 text-yellow-500">
@@ -82,21 +81,21 @@ export function NPCModal({ open, onClose }: NPCModalProps) {
                   </div>
 
                   <div className="grid grid-cols-4 gap-2 mt-3">
-                    <div className="bg-[#1A1A1A] p-2 rounded text-center">
+                    <div className="bg-arcana-bg-secondary p-2 rounded text-center">
                       <p className="text-xs text-orange-500">Fogo</p>
-                      <p className="text-lg font-bold text-[#FDF6E3]">{npc.elements.fire}</p>
+                      <p className="text-lg font-bold text-arcana-text-primary">{npc.elements.fire}</p>
                     </div>
-                    <div className="bg-[#1A1A1A] p-2 rounded text-center">
+                    <div className="bg-arcana-bg-secondary p-2 rounded text-center">
                       <p className="text-xs text-blue-500">Água</p>
-                      <p className="text-lg font-bold text-[#FDF6E3]">{npc.elements.water}</p>
+                      <p className="text-lg font-bold text-arcana-text-primary">{npc.elements.water}</p>
                     </div>
-                    <div className="bg-[#1A1A1A] p-2 rounded text-center">
+                    <div className="bg-arcana-bg-secondary p-2 rounded text-center">
                       <p className="text-xs text-gray-400">Ar</p>
-                      <p className="text-lg font-bold text-[#FDF6E3]">{npc.elements.air}</p>
+                      <p className="text-lg font-bold text-arcana-text-primary">{npc.elements.air}</p>
                     </div>
-                    <div className="bg-[#1A1A1A] p-2 rounded text-center">
+                    <div className="bg-arcana-bg-secondary p-2 rounded text-center">
                       <p className="text-xs text-green-600">Terra</p>
-                      <p className="text-lg font-bold text-[#FDF6E3]">{npc.elements.earth}</p>
+                      <p className="text-lg font-bold text-arcana-text-primary">{npc.elements.earth}</p>
                     </div>
                   </div>
                 </Card>
@@ -107,7 +106,7 @@ export function NPCModal({ open, onClose }: NPCModalProps) {
               <div className="grid grid-cols-2 gap-3 mt-6">
                 <Button
                   onClick={() => setAction("roll-test")}
-                  className="bg-[#252525] border border-[#333333] hover:border-[#FFA500] text-[#FDF6E3]"
+                  className="bg-arcana-bg-tertiary border border-arcana-border hover:border-arcana-accent text-arcana-text-primary"
                   variant="outline"
                 >
                   <Dice6 className="h-4 w-4 mr-2" />
@@ -115,7 +114,7 @@ export function NPCModal({ open, onClose }: NPCModalProps) {
                 </Button>
                 <Button
                   onClick={() => setAction("roll-combat")}
-                  className="bg-[#252525] border border-[#333333] hover:border-[#FFA500] text-[#FDF6E3]"
+                  className="bg-arcana-bg-tertiary border border-arcana-border hover:border-arcana-accent text-arcana-text-primary"
                   variant="outline"
                 >
                   <Swords className="h-4 w-4 mr-2" />
@@ -126,7 +125,7 @@ export function NPCModal({ open, onClose }: NPCModalProps) {
 
             <Button
               onClick={onClose}
-              className="w-full bg-gradient-to-r from-[#FFA500] to-[#E69500] text-black font-semibold"
+              className="w-full bg-gradient-arcana hover:bg-gradient-arcana-hover text-black font-semibold"
             >
               Fechar
             </Button>
@@ -135,20 +134,20 @@ export function NPCModal({ open, onClose }: NPCModalProps) {
 
         {(action === "roll-test" || action === "roll-combat") && currentNPC && (
           <div className="space-y-4 py-4">
-            <Card className="bg-[#252525] p-4 border border-[#333333]">
-              <h3 className="font-semibold text-[#FDF6E3] mb-1">{currentNPC.name}</h3>
-              <p className="text-[#C4B5A0] text-sm">{currentNPC.description}</p>
+            <Card className="bg-arcana-bg-tertiary p-4 border border-arcana-border">
+              <h3 className="font-semibold text-arcana-text-primary mb-1">{currentNPC.name}</h3>
+              <p className="text-arcana-text-secondary text-sm">{currentNPC.description}</p>
             </Card>
 
             {!rolling && result === 0 && (
               <>
                 <div className="space-y-2">
-                  <Label className="text-[#C4B5A0]">Elemento</Label>
+                  <Label className="text-arcana-text-secondary">Elemento</Label>
                   <Select defaultValue="fire">
-                    <SelectTrigger className="bg-[#252525] border-[#333333] text-[#FDF6E3]">
+                    <SelectTrigger className="bg-arcana-bg-tertiary border-arcana-border text-arcana-text-primary">
                       <SelectValue />
                     </SelectTrigger>
-                    <SelectContent className="bg-[#252525] border-[#333333]">
+                    <SelectContent className="bg-arcana-bg-tertiary border-arcana-border">
                       <SelectItem value="fire">Fogo ({currentNPC.elements.fire})</SelectItem>
                       <SelectItem value="water">Água ({currentNPC.elements.water})</SelectItem>
                       <SelectItem value="air">Ar ({currentNPC.elements.air})</SelectItem>
@@ -159,7 +158,7 @@ export function NPCModal({ open, onClose }: NPCModalProps) {
 
                 <Button
                   onClick={() => handleRoll(action === "roll-test" ? "test" : "combat")}
-                  className="w-full bg-gradient-to-r from-[#FFA500] to-[#E69500] text-black font-semibold"
+                  className="w-full bg-gradient-arcana hover:bg-gradient-arcana-hover text-black font-semibold"
                 >
                   <Dice6 className="h-5 w-5 mr-2" />
                   Rolar Dados
@@ -169,16 +168,16 @@ export function NPCModal({ open, onClose }: NPCModalProps) {
 
             {rolling && (
               <div className="py-12 text-center">
-                <Dice6 className="h-16 w-16 text-[#FFA500] mx-auto mb-4 animate-spin" />
-                <p className="text-[#FDF6E3] text-lg">Rolando para {currentNPC.name}...</p>
+                <Dice6 className="h-16 w-16 text-arcana-accent mx-auto mb-4 animate-spin" />
+                <p className="text-arcana-text-primary text-lg">Rolando para {currentNPC.name}...</p>
               </div>
             )}
 
             {!rolling && result > 0 && (
               <>
-                <Card className="bg-gradient-to-br from-[#FFA500]/20 to-transparent border-[#FFA500] p-6 text-center">
-                  <p className="text-5xl font-bold text-[#FFA500] mb-2">{result}</p>
-                  <p className="text-[#C4B5A0]">Resultado do {action === "roll-test" ? "Teste" : "Combate"}</p>
+                <Card className="bg-linear-to-br from-arcana-accent/20 to-transparent border-arcana-accent p-6 text-center">
+                  <p className="text-5xl font-bold text-arcana-accent mb-2">{result}</p>
+                  <p className="text-arcana-text-secondary">Resultado do {action === "roll-test" ? "Teste" : "Combate"}</p>
                 </Card>
 
                 <Button
@@ -186,7 +185,7 @@ export function NPCModal({ open, onClose }: NPCModalProps) {
                     setAction("view")
                     setResult(0)
                   }}
-                  className="w-full bg-[#252525] border border-[#333333] text-[#FDF6E3]"
+                  className="w-full bg-arcana-bg-tertiary border border-arcana-border text-arcana-text-primary"
                   variant="outline"
                 >
                   Voltar
@@ -198,7 +197,7 @@ export function NPCModal({ open, onClose }: NPCModalProps) {
               <Button
                 onClick={() => setAction("view")}
                 variant="outline"
-                className="w-full bg-[#252525] border border-[#333333] text-[#FDF6E3]"
+                className="w-full bg-arcana-bg-tertiary border border-arcana-border text-arcana-text-primary"
               >
                 Cancelar
               </Button>

@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label"
 import { Card } from "@/components/ui/card"
 import { Plus, Users, Clock, Wifi, WifiOff } from "lucide-react"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import type { Screen } from "@/app/page"
+import type { Screen } from "@/lib/types"
 
 interface MainMenuProps {
   onNavigate: (screen: Screen) => void
@@ -34,34 +34,34 @@ export function MainMenu({ onNavigate, userData }: MainMenuProps) {
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="mb-8 text-center">
-          <h1 className="font-serif text-5xl font-bold text-[#FDF6E3] mb-2">ARCANA</h1>
-          <p className="text-[#C4B5A0]">Olá, {userData?.username || "Viajante"}</p>
+          <h1 className="font-serif text-5xl font-bold text-arcana-text-primary mb-2">ARCANA</h1>
+          <p className="text-arcana-text-secondary">Olá, {userData?.username || "Viajante"}</p>
         </div>
 
         {/* Actions */}
         <div className="grid md:grid-cols-2 gap-4 mb-8">
           <Button
             onClick={() => onNavigate("campaign-setup")}
-            className="h-24 bg-gradient-to-r from-[#FFA500] to-[#E69500] hover:from-[#E69500] hover:to-[#CC8400] text-black font-semibold text-lg"
+            className="h-24 bg-gradient-arcana hover:bg-gradient-arcana-hover text-black font-semibold text-lg"
           >
             <Plus className="mr-2 h-6 w-6" />
             Criar Nova Campanha
           </Button>
 
-          <div className="bg-[#1A1A1A] border border-[#333333] rounded-lg p-4">
-            <Label htmlFor="invite-code" className="text-[#C4B5A0] text-sm mb-2 block">
+          <div className="bg-arcana-bg-secondary border border-arcana-border rounded-lg p-4">
+            <Label htmlFor="invite-code" className="text-arcana-text-secondary text-sm mb-2 block">
               Entrar com Código
             </Label>
             <div className="flex gap-2">
               <Input
                 id="invite-code"
                 placeholder="ABC123"
-                className="bg-[#252525] border-[#333333] text-[#FDF6E3] placeholder:text-[#666666]"
+                className="bg-arcana-bg-tertiary border-arcana-border text-arcana-text-primary placeholder:text-arcana-text-muted"
               />
               <Button
                 onClick={() => onNavigate("waiting-room")}
                 variant="outline"
-                className="bg-[#252525] border-[#333333] text-[#FFA500] hover:bg-[#333333]"
+                className="bg-arcana-bg-tertiary border-arcana-border text-arcana-accent hover:bg-arcana-border"
               >
                 Entrar
               </Button>
@@ -70,15 +70,15 @@ export function MainMenu({ onNavigate, userData }: MainMenuProps) {
         </div>
 
         <Tabs defaultValue="minhas" className="w-full">
-          <TabsList className="grid w-full grid-cols-3 bg-[#1A1A1A] border border-[#333333]">
-            <TabsTrigger value="minhas" className="data-[state=active]:bg-[#FFA500] data-[state=active]:text-black">
+          <TabsList className="grid w-full grid-cols-3 bg-arcana-bg-secondary border border-arcana-border">
+            <TabsTrigger value="minhas" className="data-[state=active]:bg-arcana-accent data-[state=active]:text-black">
               Minhas Campanhas
             </TabsTrigger>
-            <TabsTrigger value="online" className="data-[state=active]:bg-[#FFA500] data-[state=active]:text-black">
+            <TabsTrigger value="online" className="data-[state=active]:bg-arcana-accent data-[state=active]:text-black">
               <Wifi className="h-4 w-4 mr-1" />
               Online
             </TabsTrigger>
-            <TabsTrigger value="offline" className="data-[state=active]:bg-[#FFA500] data-[state=active]:text-black">
+            <TabsTrigger value="offline" className="data-[state=active]:bg-arcana-accent data-[state=active]:text-black">
               <WifiOff className="h-4 w-4 mr-1" />
               Offline
             </TabsTrigger>
@@ -89,22 +89,21 @@ export function MainMenu({ onNavigate, userData }: MainMenuProps) {
               {myCampaigns.map((campaign) => (
                 <Card
                   key={campaign.id}
-                  className="bg-[#1A1A1A] border-[#333333] p-4 hover:border-[#FFA500] transition-colors cursor-pointer"
+                  className="bg-arcana-bg-secondary border-arcana-border p-4 hover:border-arcana-accent transition-colors cursor-pointer"
                   onClick={() => onNavigate(campaign.status === "online" ? "game-room" : "waiting-room")}
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-1">
-                        <h3 className="font-serif text-xl text-[#FDF6E3]">{campaign.name}</h3>
+                        <h3 className="font-serif text-xl text-arcana-text-primary">{campaign.name}</h3>
                         <span
-                          className={`text-xs px-2 py-0.5 rounded ${
-                            campaign.role === "Mestre" ? "bg-[#FFA500] text-black" : "bg-[#333333] text-[#C4B5A0]"
-                          }`}
+                          className={`text-xs px-2 py-0.5 rounded ${campaign.role === "Mestre" ? "bg-arcana-accent text-black" : "bg-arcana-border text-arcana-text-secondary"
+                            }`}
                         >
                           {campaign.role}
                         </span>
                       </div>
-                      <div className="flex items-center gap-4 text-sm text-[#C4B5A0]">
+                      <div className="flex items-center gap-4 text-sm text-arcana-text-secondary">
                         <span className="flex items-center gap-1">
                           <Users className="h-4 w-4" />
                           {campaign.players} jogadores
@@ -113,17 +112,16 @@ export function MainMenu({ onNavigate, userData }: MainMenuProps) {
                           <span className="text-green-500 font-medium">• Online agora</span>
                         ) : (
                           <span className="flex items-center gap-1">
-                            <Clock className="h-4 w-4" />
+                            <Clock className="h.4 w-4" />
                             {campaign.lastPlayed}
                           </span>
                         )}
-                        {campaign.code && <span className="text-[#FFA500] font-mono">{campaign.code}</span>}
+                        {campaign.code && <span className="text-arcana-accent font-mono">{campaign.code}</span>}
                       </div>
                     </div>
                     <div
-                      className={`w-3 h-3 rounded-full ${
-                        campaign.status === "online" ? "bg-green-500 animate-pulse" : "bg-gray-500"
-                      }`}
+                      className={`w-3 h-3 rounded-full ${campaign.status === "online" ? "bg-green-500 animate-pulse" : "bg-gray-500"
+                        }`}
                     />
                   </div>
                 </Card>
@@ -136,19 +134,19 @@ export function MainMenu({ onNavigate, userData }: MainMenuProps) {
               {onlineCampaigns.map((campaign) => (
                 <Card
                   key={campaign.id}
-                  className="bg-[#1A1A1A] border-[#333333] p-4 hover:border-[#FFA500] transition-colors cursor-pointer"
+                  className="bg-arcana-bg-secondary border-arcana-border p-4 hover:border-arcana-accent transition-colors cursor-pointer"
                   onClick={() => onNavigate("game-room")}
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex-1">
-                      <h3 className="font-serif text-xl text-[#FDF6E3] mb-1">{campaign.name}</h3>
-                      <div className="flex items-center gap-4 text-sm text-[#C4B5A0]">
+                      <h3 className="font-serif text-xl text-arcana-text-primary mb-1">{campaign.name}</h3>
+                      <div className="flex items-center gap-4 text-sm text-arcana-text-secondary">
                         <span className="flex items-center gap-1">
                           <Users className="h-4 w-4" />
                           {campaign.players} jogadores
                         </span>
                         <span>Narrador: {campaign.narrator}</span>
-                        <span className="text-[#FFA500] font-mono">{campaign.code}</span>
+                        <span className="text-arcana-accent font-mono">{campaign.code}</span>
                       </div>
                     </div>
                     <div className="w-3 h-3 rounded-full bg-green-500 animate-pulse" />
@@ -163,13 +161,13 @@ export function MainMenu({ onNavigate, userData }: MainMenuProps) {
               {offlineCampaigns.map((campaign) => (
                 <Card
                   key={campaign.id}
-                  className="bg-[#1A1A1A] border-[#333333] p-4 hover:border-[#FFA500] transition-colors cursor-pointer"
+                  className="bg-arcana-bg-secondary border-arcana-border p-4 hover:border-arcana-accent transition-colors cursor-pointer"
                   onClick={() => onNavigate("waiting-room")}
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex-1">
-                      <h3 className="font-serif text-xl text-[#FDF6E3] mb-1">{campaign.name}</h3>
-                      <div className="flex items-center gap-4 text-sm text-[#C4B5A0]">
+                      <h3 className="font-serif text-xl text-arcana-text-primary mb-1">{campaign.name}</h3>
+                      <div className="flex items-center gap-4 text-sm text-arcana-text-secondary">
                         <span className="flex items-center gap-1">
                           <Users className="h-4 w-4" />
                           {campaign.players} jogadores

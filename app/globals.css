@@ -3,7 +3,82 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ==========================================================================
+   ARCANA HUB - Design System
+   ==========================================================================
+   
+   Paleta de Cores do Arcana Hub:
+   
+   FUNDOS:
+   - Primary (#0A0A0A): Fundo principal da aplicação
+   - Secondary (#1A1A1A): Cards, containers, painéis
+   - Tertiary (#252525): Inputs, áreas de destaque sutil
+   
+   TEXTO:
+   - Primary (#FDF6E3): Texto principal, títulos
+   - Secondary (#C4B5A0): Texto secundário, labels
+   - Muted (#666666): Texto desabilitado, placeholders
+   
+   AÇÃO:
+   - Accent (#FFA500): Botões primários, links, destaques
+   - Accent Hover (#E69500): Hover em elementos de ação
+   
+   ELEMENTOS (Sistema de Jogo):
+   - Fogo (#F97316): Ação, Combate, Coragem
+   - Água (#3B82F6): Percepção, Intuição, Empatia
+   - Ar (#9CA3AF): Conhecimento, Raciocínio, Comunicação
+   - Terra (#16A34A): Resistência, Defesa, Vontade
+   
+   ESTADOS (Condições):
+   - Leve (#3B82F6): Azul - condição leve
+   - Moderado (#FFC700): Amarelo - condição moderada
+   - Grave (#E53935): Vermelho - condição grave
+   
+   BORDAS:
+   - Default (#333333): Bordas padrão de cards e inputs
+   
+   ========================================================================== */
+
 :root {
+  /* ========== Arcana Custom Colors ========== */
+  
+  /* Fundos */
+  --arcana-bg-primary: #0A0A0A;
+  --arcana-bg-secondary: #1A1A1A;
+  --arcana-bg-tertiary: #252525;
+  
+  /* Texto */
+  --arcana-text-primary: #FDF6E3;
+  --arcana-text-secondary: #C4B5A0;
+  --arcana-text-muted: #666666;
+  
+  /* Ação */
+  --arcana-accent: #FFA500;
+  --arcana-accent-hover: #E69500;
+  --arcana-accent-dark: #CC8400;
+  
+  /* Elementos do Jogo */
+  --arcana-fire: #F97316;
+  --arcana-water: #3B82F6;
+  --arcana-air: #9CA3AF;
+  --arcana-earth: #16A34A;
+  
+  /* Estados/Condições */
+  --arcana-state-leve: #3B82F6;
+  --arcana-state-moderado: #FFC700;
+  --arcana-state-grave: #E53935;
+  
+  /* Bordas */
+  --arcana-border: #333333;
+  --arcana-border-accent: #FFA500;
+  
+  /* Feedback */
+  --arcana-success: #22C55E;
+  --arcana-warning: #FFC700;
+  --arcana-error: #E53935;
+  --arcana-info: #3B82F6;
+  
+  /* ========== shadcn/ui Variables - Light Mode (não usado, mas necessário) ========== */
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -39,45 +114,49 @@
   --sidebar-ring: oklch(0.708 0 0);
 }
 
+/* ========== Dark Mode - Tema padrão do Arcana ========== */
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.145 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.145 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.985 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.269 0 0);
-  --input: oklch(0.269 0 0);
-  --ring: oklch(0.439 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.269 0 0);
-  --sidebar-ring: oklch(0.439 0 0);
+  /* Mapear shadcn para cores do Arcana */
+  --background: var(--arcana-bg-primary);
+  --foreground: var(--arcana-text-primary);
+  --card: var(--arcana-bg-secondary);
+  --card-foreground: var(--arcana-text-primary);
+  --popover: var(--arcana-bg-secondary);
+  --popover-foreground: var(--arcana-text-primary);
+  --primary: var(--arcana-accent);
+  --primary-foreground: #000000;
+  --secondary: var(--arcana-bg-tertiary);
+  --secondary-foreground: var(--arcana-text-primary);
+  --muted: var(--arcana-bg-tertiary);
+  --muted-foreground: var(--arcana-text-secondary);
+  --accent: var(--arcana-accent);
+  --accent-foreground: #000000;
+  --destructive: var(--arcana-error);
+  --destructive-foreground: var(--arcana-text-primary);
+  --border: var(--arcana-border);
+  --input: var(--arcana-bg-tertiary);
+  --ring: var(--arcana-accent);
+  --chart-1: var(--arcana-fire);
+  --chart-2: var(--arcana-water);
+  --chart-3: var(--arcana-air);
+  --chart-4: var(--arcana-earth);
+  --chart-5: var(--arcana-accent);
+  --sidebar: var(--arcana-bg-secondary);
+  --sidebar-foreground: var(--arcana-text-primary);
+  --sidebar-primary: var(--arcana-accent);
+  --sidebar-primary-foreground: #000000;
+  --sidebar-accent: var(--arcana-bg-tertiary);
+  --sidebar-accent-foreground: var(--arcana-text-primary);
+  --sidebar-border: var(--arcana-border);
+  --sidebar-ring: var(--arcana-accent);
 }
 
 @theme inline {
-  /* Updated font configuration for Arcana */
+  /* Fontes do Arcana */
   --font-sans: var(--font-sans), "Lato", system-ui, sans-serif;
   --font-serif: var(--font-serif), "Cormorant Garamond", serif;
+  
+  /* Cores shadcn mapeadas */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -114,6 +193,44 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  
+  /* ========== Cores Arcana para Tailwind ========== */
+  
+  /* Fundos Arcana */
+  --color-arcana-bg-primary: var(--arcana-bg-primary);
+  --color-arcana-bg-secondary: var(--arcana-bg-secondary);
+  --color-arcana-bg-tertiary: var(--arcana-bg-tertiary);
+  
+  /* Texto Arcana */
+  --color-arcana-text-primary: var(--arcana-text-primary);
+  --color-arcana-text-secondary: var(--arcana-text-secondary);
+  --color-arcana-text-muted: var(--arcana-text-muted);
+  
+  /* Ação Arcana */
+  --color-arcana-accent: var(--arcana-accent);
+  --color-arcana-accent-hover: var(--arcana-accent-hover);
+  --color-arcana-accent-dark: var(--arcana-accent-dark);
+  
+  /* Elementos do Jogo */
+  --color-arcana-fire: var(--arcana-fire);
+  --color-arcana-water: var(--arcana-water);
+  --color-arcana-air: var(--arcana-air);
+  --color-arcana-earth: var(--arcana-earth);
+  
+  /* Estados/Condições */
+  --color-arcana-state-leve: var(--arcana-state-leve);
+  --color-arcana-state-moderado: var(--arcana-state-moderado);
+  --color-arcana-state-grave: var(--arcana-state-grave);
+  
+  /* Bordas Arcana */
+  --color-arcana-border: var(--arcana-border);
+  --color-arcana-border-accent: var(--arcana-border-accent);
+  
+  /* Feedback */
+  --color-arcana-success: var(--arcana-success);
+  --color-arcana-warning: var(--arcana-warning);
+  --color-arcana-error: var(--arcana-error);
+  --color-arcana-info: var(--arcana-info);
 }
 
 @layer base {
@@ -122,5 +239,115 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+/* ==========================================================================
+   Classes Utilitárias Arcana
+   ========================================================================== */
+
+@layer utilities {
+  /* ========== Elementos do Jogo ========== */
+  
+  /* Fogo - Ação, Combate, Coragem */
+  .text-element-fire {
+    color: var(--arcana-fire);
+  }
+  .bg-element-fire {
+    background-color: var(--arcana-fire);
+  }
+  .border-element-fire {
+    border-color: var(--arcana-fire);
+  }
+  
+  /* Água - Percepção, Intuição, Empatia */
+  .text-element-water {
+    color: var(--arcana-water);
+  }
+  .bg-element-water {
+    background-color: var(--arcana-water);
+  }
+  .border-element-water {
+    border-color: var(--arcana-water);
+  }
+  
+  /* Ar - Conhecimento, Raciocínio, Comunicação */
+  .text-element-air {
+    color: var(--arcana-air);
+  }
+  .bg-element-air {
+    background-color: var(--arcana-air);
+  }
+  .border-element-air {
+    border-color: var(--arcana-air);
+  }
+  
+  /* Terra - Resistência, Defesa, Vontade */
+  .text-element-earth {
+    color: var(--arcana-earth);
+  }
+  .bg-element-earth {
+    background-color: var(--arcana-earth);
+  }
+  .border-element-earth {
+    border-color: var(--arcana-earth);
+  }
+  
+  /* ========== Estados/Condições ========== */
+  
+  /* Leve */
+  .text-state-leve {
+    color: var(--arcana-state-leve);
+  }
+  .bg-state-leve {
+    background-color: var(--arcana-state-leve);
+  }
+  .border-state-leve {
+    border-color: var(--arcana-state-leve);
+  }
+  
+  /* Moderado */
+  .text-state-moderado {
+    color: var(--arcana-state-moderado);
+  }
+  .bg-state-moderado {
+    background-color: var(--arcana-state-moderado);
+  }
+  .border-state-moderado {
+    border-color: var(--arcana-state-moderado);
+  }
+  
+  /* Grave */
+  .text-state-grave {
+    color: var(--arcana-state-grave);
+  }
+  .bg-state-grave {
+    background-color: var(--arcana-state-grave);
+  }
+  .border-state-grave {
+    border-color: var(--arcana-state-grave);
+  }
+  
+  /* ========== Gradientes Arcana ========== */
+  
+  .bg-gradient-arcana {
+    background: linear-gradient(to right, var(--arcana-accent), var(--arcana-accent-hover));
+  }
+  
+  .bg-gradient-arcana-hover {
+    background: linear-gradient(to right, var(--arcana-accent-hover), var(--arcana-accent-dark));
+  }
+  
+  /* Glow effect para elementos importantes */
+  .glow-accent {
+    box-shadow: 0 0 20px rgba(255, 165, 0, 0.3);
+  }
+  
+  .glow-fire {
+    box-shadow: 0 0 20px rgba(249, 115, 22, 0.3);
+  }
+  
+  .glow-water {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
   }
 }

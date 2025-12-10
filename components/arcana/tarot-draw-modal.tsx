@@ -73,24 +73,24 @@ export function TarotDrawModal({ open, onClose, onCardsDrawn }: TarotDrawModalPr
 
   return (
     <Dialog open={open} onOpenChange={handleCancel}>
-      <DialogContent className="bg-[#0A0A0A] border-[#FFA500] max-w-2xl">
+      <DialogContent className="bg-arcana-bg-primary border-arcana-accent max-w-2xl">
         <div className="p-6">
           <div className="text-center mb-8">
-            <Sparkles className="h-12 w-12 text-[#FFA500] mx-auto mb-4" />
-            <h2 className="font-serif text-3xl font-bold text-[#FDF6E3] mb-2">Tirar as Cartas do Tarô</h2>
-            <p className="text-[#C4B5A0]">As cartas definirão a direção narrativa desta cena</p>
+            <Sparkles className="h-12 w-12 text-arcana-accent mx-auto mb-4" />
+            <h2 className="font-serif text-3xl font-bold text-arcana-text-primary mb-2">Tirar as Cartas do Tarô</h2>
+            <p className="text-arcana-text-secondary">As cartas definirão a direção narrativa desta cena</p>
           </div>
 
           {!isDrawing && !drawnCards && (
             <div className="text-center">
-              <Card className="bg-[#1A1A1A] border-[#333333] p-8 mb-6">
-                <Zap className="h-16 w-16 text-[#666666] mx-auto mb-4" />
-                <p className="text-[#C4B5A0]">Quatro cartas serão sorteadas de baralhos diferentes</p>
+              <Card className="bg-arcana-bg-secondary border-arcana-border p-8 mb-6">
+                <Zap className="h-16 w-16 text-arcana-text-muted mx-auto mb-4" />
+                <p className="text-arcana-text-secondary">Quatro cartas serão sorteadas de baralhos diferentes</p>
               </Card>
 
               <Button
                 onClick={handleDraw}
-                className="bg-gradient-to-r from-[#FFA500] to-[#E69500] hover:from-[#E69500] hover:to-[#CC8400] text-black font-semibold px-12 py-6 text-lg"
+                className="bg-gradient-arcana hover:bg-gradient-arcana-hover text-black font-semibold px-12 py-6 text-lg"
               >
                 <Sparkles className="h-5 w-5 mr-2" />
                 Sortear Cartas
@@ -100,28 +100,27 @@ export function TarotDrawModal({ open, onClose, onCardsDrawn }: TarotDrawModalPr
 
           {isDrawing && (
             <div className="space-y-4">
-              <Card className="bg-gradient-to-br from-[#0A0A0A] to-[#1A1A1A] border-[#FFA500] p-8 text-center">
+              <Card className="bg-linear-to-br from-arcana-bg-primary to-arcana-bg-secondary border-arcana-accent p-8 text-center">
                 <div className="relative mb-4">
-                  <Zap className="h-16 w-16 text-[#FFA500] mx-auto animate-bounce" />
-                  <div className="absolute inset-0 blur-xl bg-[#FFA500]/30 rounded-full" />
+                  <Zap className="h-16 w-16 text-arcana-accent mx-auto animate-bounce" />
+                  <div className="absolute inset-0 blur-xl bg-arcana-accent/30 rounded-full" />
                 </div>
-                <h3 className="font-serif text-2xl font-bold text-[#FDF6E3] mb-2">Sorteando...</h3>
-                <p className="text-[#C4B5A0] capitalize">{currentDeck ? `Baralho: ${currentDeck}` : "Preparando..."}</p>
+                <h3 className="font-serif text-2xl font-bold text-arcana-text-primary mb-2">Sorteando...</h3>
+                <p className="text-arcana-text-secondary capitalize">{currentDeck ? `Baralho: ${currentDeck}` : "Preparando..."}</p>
               </Card>
 
               <div className="grid grid-cols-4 gap-3">
                 {(["verb", "theme", "adjective", "emotion"] as const).map((deck, index) => (
                   <Card
                     key={deck}
-                    className={`p-4 text-center transition-all duration-500 ${
-                      currentDeck === deck
-                        ? "bg-[#FFA500]/20 border-[#FFA500] ring-2 ring-[#FFA500]/50 animate-pulse scale-110"
-                        : "bg-[#1A1A1A] border-[#333333] opacity-50"
-                    }`}
+                    className={`p-4 text-center transition-all duration-500 ${currentDeck === deck
+                        ? "bg-arcana-accent/20 border-arcana-accent ring-2 ring-arcana-accent/50 animate-pulse scale-110"
+                        : "bg-arcana-bg-secondary border-arcana-border opacity-50"
+                      }`}
                   >
-                    <p className="text-[#C4B5A0] text-xs uppercase mb-1">{deck}</p>
+                    <p className="text-arcana-text-secondary text-xs uppercase mb-1">{deck}</p>
                     <div className="h-6 flex items-center justify-center">
-                      <div className="w-8 h-8 rounded bg-[#252525] animate-pulse" />
+                      <div className="w-8 h-8 rounded bg-arcana-bg-tertiary animate-pulse" />
                     </div>
                   </Card>
                 ))}
@@ -135,21 +134,21 @@ export function TarotDrawModal({ open, onClose, onCardsDrawn }: TarotDrawModalPr
                 {Object.entries(drawnCards).map(([type, word], index) => (
                   <Card
                     key={type}
-                    className="bg-gradient-to-br from-[#FFA500]/20 to-transparent border-[#FFA500] p-6 text-center animate-in slide-in-from-bottom duration-500"
+                    className="bg-linear-to-br from-arcana-accent/20 to-transparent border-arcana-accent p-6 text-center animate-in slide-in-from-bottom duration-500"
                     style={{ animationDelay: `${index * 100}ms` }}
                   >
-                    <p className="text-[#FFA500] text-xs font-semibold uppercase tracking-wider mb-2">{type}</p>
-                    <p className="text-[#FDF6E3] font-serif font-bold text-2xl">{word}</p>
+                    <p className="text-arcana-accent text-xs font-semibold uppercase tracking-wider mb-2">{type}</p>
+                    <p className="text-arcana-text-primary font-serif font-bold text-2xl">{word}</p>
                   </Card>
                 ))}
               </div>
 
-              <Card className="bg-[#252525] border-[#FFA500]/30 p-4">
-                <p className="text-[#FDF6E3] text-center text-lg italic">
-                  "<span className="text-[#FFA500] font-semibold">{drawnCards.verb}</span> o{" "}
-                  <span className="text-[#FFA500] font-semibold">{drawnCards.theme}</span> de forma{" "}
-                  <span className="text-[#FFA500] font-semibold">{drawnCards.adjective}</span>, com{" "}
-                  <span className="text-[#FFA500] font-semibold">{drawnCards.emotion}</span>"
+              <Card className="bg-arcana-bg-tertiary border-arcana-accent/30 p-4">
+                <p className="text-arcana-text-primary text-center text-lg italic">
+                  <span className="text-arcana-accent font-semibold">{drawnCards.verb}</span> o{" "}
+                  <span className="text-arcana-accent font-semibold">{drawnCards.theme}</span> de forma{" "}
+                  <span className="text-arcana-accent font-semibold">{drawnCards.adjective}</span>, com{" "}
+                  <span className="text-arcana-accent font-semibold">{drawnCards.emotion}</span>
                 </p>
               </Card>
 
@@ -157,13 +156,13 @@ export function TarotDrawModal({ open, onClose, onCardsDrawn }: TarotDrawModalPr
                 <Button
                   onClick={handleDraw}
                   variant="outline"
-                  className="flex-1 bg-transparent border-[#333333] text-[#C4B5A0] hover:border-[#FFA500]"
+                  className="flex-1 bg-transparent border-arcana-border text-arcana-text-secondary hover:border-arcana-accent"
                 >
                   Sortear Novamente
                 </Button>
                 <Button
                   onClick={handleConfirm}
-                  className="flex-1 bg-gradient-to-r from-[#FFA500] to-[#E69500] hover:from-[#E69500] hover:to-[#CC8400] text-black font-semibold"
+                  className="flex-1 bg-gradient-arcana hover:bg-gradient-arcana-hover text-black font-semibold"
                 >
                   Confirmar Cartas
                 </Button>

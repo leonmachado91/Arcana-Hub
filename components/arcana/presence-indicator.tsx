@@ -1,5 +1,6 @@
-"use client"
+﻿"use client"
 
+import { useEffect, useState } from "react"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Card } from "@/components/ui/card"
@@ -18,8 +19,14 @@ interface PresenceIndicatorProps {
 }
 
 export function PresenceIndicator({ players }: PresenceIndicatorProps) {
+  const [now, setNow] = useState(() => Date.now())
   const onlinePlayers = players.filter((p) => p.isOnline)
   const offlinePlayers = players.filter((p) => !p.isOnline)
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 60000)
+    return () => clearInterval(timer)
+  }, [])
+
 
   return (
     <Card className="bg-[#1A1A1A] border-[#333333] p-4">
@@ -64,7 +71,7 @@ export function PresenceIndicator({ players }: PresenceIndicatorProps) {
                     <div className="flex items-center gap-1">
                       <Clock className="h-3 w-3 text-[#666666]" />
                       <p className="text-xs text-[#666666]">
-                        {Math.floor((Date.now() - player.lastSeen.getTime()) / 60000)}m atrás
+                        {Math.floor((now - player.lastSeen.getTime()) / 60000)}m atras
                       </p>
                     </div>
                   )}

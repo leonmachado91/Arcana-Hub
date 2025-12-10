@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { ArrowLeft } from "lucide-react"
-import type { Screen } from "@/app/page"
+import type { Screen } from "@/lib/types"
 
 interface CampaignSetupProps {
   onNavigate: (screen: Screen, data?: any) => void
@@ -29,20 +29,20 @@ export function CampaignSetup({ onNavigate }: CampaignSetupProps) {
         <Button
           variant="ghost"
           onClick={() => onNavigate("main-menu")}
-          className="mb-6 text-[#C4B5A0] hover:text-[#FDF6E3]"
+          className="mb-6 text-arcana-text-secondary hover:text-arcana-text-primary"
         >
           <ArrowLeft className="mr-2 h-4 w-4" />
           Voltar
         </Button>
 
         <div className="text-center mb-8">
-          <h2 className="font-serif text-4xl font-bold text-[#FDF6E3] mb-3">Nova Campanha</h2>
-          <p className="text-[#C4B5A0]">Dê um nome à sua jornada épica</p>
+          <h2 className="font-serif text-4xl font-bold text-arcana-text-primary mb-3">Nova Campanha</h2>
+          <p className="text-arcana-text-secondary">Dê um nome à sua jornada épica</p>
         </div>
 
-        <div className="bg-[#1A1A1A] border border-[#333333] rounded-lg p-6 space-y-6">
+        <div className="bg-arcana-bg-secondary border border-arcana-border rounded-lg p-6 space-y-6">
           <div className="space-y-2">
-            <Label htmlFor="campaign-name" className="text-[#C4B5A0]">
+            <Label htmlFor="campaign-name" className="text-arcana-text-secondary">
               Nome da Campanha
             </Label>
             <Input
@@ -50,14 +50,14 @@ export function CampaignSetup({ onNavigate }: CampaignSetupProps) {
               value={campaignName}
               onChange={(e) => setCampaignName(e.target.value)}
               placeholder="Ex: A Sombra de Crimson Peak..."
-              className="bg-[#252525] border-[#333333] text-[#FDF6E3] placeholder:text-[#666666]"
+              className="bg-arcana-bg-tertiary border-arcana-border text-arcana-text-primary placeholder:text-arcana-text-muted"
             />
           </div>
 
           <Button
             onClick={handleCreate}
             disabled={!campaignName.trim()}
-            className="w-full bg-gradient-to-r from-[#FFA500] to-[#E69500] hover:from-[#E69500] hover:to-[#CC8400] text-black font-semibold"
+            className="w-full bg-gradient-arcana hover:bg-gradient-arcana-hover text-black font-semibold"
           >
             Criar Campanha
           </Button>

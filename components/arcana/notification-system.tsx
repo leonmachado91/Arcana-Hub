@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 import { Card } from "@/components/ui/card"
@@ -42,6 +42,38 @@ const colorMap = {
   system: "text-gray-400 border-gray-400/30 bg-gray-400/10",
 }
 
+const initialNotifications: Notification[] = (() => {
+  const now = Date.now()
+
+  return [
+    {
+      id: "1",
+      type: "scene",
+      title: "Nova Cena Iniciada",
+      message: "Helena iniciou a Cena 2. Aguarde sua vez de narrar.",
+      timestamp: new Date(now),
+      read: false,
+      urgent: true,
+    },
+    {
+      id: "2",
+      type: "progress",
+      title: "Progresso Ganho",
+      message: "Lord Blackwood ganhou +2 de progresso (Perigoso).",
+      timestamp: new Date(now - 120000),
+      read: false,
+    },
+    {
+      id: "3",
+      type: "state",
+      title: "Teste de ProgressÃ‡Å“o",
+      message: "Seu estado 'Ferida' requer um teste apÃ‡Ã¼s 3 turnos.",
+      timestamp: new Date(now - 300000),
+      read: true,
+    },
+  ]
+})()
+
 export function NotificationSystem({ notifications, onDismiss, onMarkRead }: NotificationSystemProps) {
   const [isOpen, setIsOpen] = useState(false)
   const unreadCount = notifications.filter((n) => !n.read).length
@@ -69,7 +101,7 @@ export function NotificationSystem({ notifications, onDismiss, onMarkRead }: Not
       {isOpen && (
         <Card className="fixed top-16 right-4 z-50 bg-[#1A1A1A] border-[#333333] w-80 max-h-[500px] overflow-y-auto">
           <div className="sticky top-0 bg-[#1A1A1A] border-b border-[#333333] p-4 flex items-center justify-between">
-            <h3 className="font-semibold text-[#FDF6E3]">Notificações</h3>
+            <h3 className="font-semibold text-[#FDF6E3]">NotificaÃ§Ãµes</h3>
             <Button
               size="icon"
               variant="ghost"
@@ -84,7 +116,7 @@ export function NotificationSystem({ notifications, onDismiss, onMarkRead }: Not
             {notifications.length === 0 ? (
               <div className="p-8 text-center text-[#C4B5A0]">
                 <Bell className="h-8 w-8 mx-auto mb-2 opacity-50" />
-                <p className="text-sm">Nenhuma notificação</p>
+                <p className="text-sm">Nenhuma notificaÃ§Ã£o</p>
               </div>
             ) : (
               notifications.map((notification) => {
@@ -176,34 +208,7 @@ export function NotificationSystem({ notifications, onDismiss, onMarkRead }: Not
 
 // Hook for managing notifications
 export function useNotifications() {
-  const [notifications, setNotifications] = useState<Notification[]>([
-    {
-      id: "1",
-      type: "scene",
-      title: "Nova Cena Iniciada",
-      message: "Helena iniciou a Cena 2. Aguarde sua vez de narrar.",
-      timestamp: new Date(),
-      read: false,
-      urgent: true,
-    },
-    {
-      id: "2",
-      type: "progress",
-      title: "Progresso Ganho",
-      message: "Lord Blackwood ganhou +2 de progresso (Perigoso).",
-      timestamp: new Date(Date.now() - 120000),
-      read: false,
-    },
-    {
-      id: "3",
-      type: "state",
-      title: "Teste de Progressão",
-      message: "Seu estado 'Ferida' requer um teste após 3 turnos.",
-      timestamp: new Date(Date.now() - 300000),
-      read: true,
-    },
-  ])
-
+  const [notifications, setNotifications] = useState<Notification[]>(initialNotifications)
   const addNotification = (notification: Omit<Notification, "id" | "timestamp" | "read">) => {
     const newNotification: Notification = {
       ...notification,
